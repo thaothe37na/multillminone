@@ -1,0 +1,119 @@
+{
+  "manifest_version": 3,
+  "name": "Prism",
+  "version": "1.0",
+  "description": "So sánh câu trả lời từ nhiều LLM cùng lúc",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://chat.deepseek.com/*",
+    "*://grok.com/*",
+    "*://chat.mistral.ai/*",
+    "*://meta.ai/*",
+    "*://www.meta.ai/*",
+    "*://chat.qwen.ai/*",
+    "*://*.qwen.ai/*",
+    "*://copilot.microsoft.com/*",
+    "*://pi.ai/*",
+    "*://huggingface.co/*",
+    "*://you.com/*",
+    "*://poe.com/*",
+    "*://character.ai/*",
+    "*://kimi.moonshot.cn/*",
+    "*://www.doubao.com/*",
+    "*://chatglm.cn/*",
+    "*://chat.01.ai/*",
+    "*://groq.com/*",
+    "*://coral.cohere.com/*",
+    "*://www.phind.com/*",
+    "*://chat.deepinfra.com/*",
+    "*://openrouter.ai/*",
+    "*://chat.minimax.io/*",
+    "*://mimo.xiaomi.com/*",
+    "*://mimo.mi.com/*",
+    "*://chat.z.ai/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_1",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  },
+  "action": {
+    "default_title": "Prism - So sánh LLM cùng lúc"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["content-chatgpt.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://claude.ai/*"],
+      "js": ["content-claude.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["content-gemini.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["content-deepseek.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["*://grok.com/*"],
+      "js": ["content-grok.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://chat.mistral.ai/*",
+        "*://meta.ai/*",
+        "*://www.meta.ai/*",
+        "*://chat.qwen.ai/*",
+        "*://*.qwen.ai/*",
+        "*://copilot.microsoft.com/*",
+        "*://pi.ai/*",
+        "*://huggingface.co/*",
+        "*://you.com/*",
+        "*://poe.com/*",
+        "*://character.ai/*",
+        "*://kimi.moonshot.cn/*",
+        "*://www.doubao.com/*",
+        "*://chatglm.cn/*",
+        "*://chat.01.ai/*",
+        "*://groq.com/*",
+        "*://coral.cohere.com/*",
+        "*://www.phind.com/*",
+        "*://chat.deepinfra.com/*",
+        "*://openrouter.ai/*",
+        "*://chat.minimax.io/*",
+        "*://mimo.xiaomi.com/*",
+    "*://mimo.mi.com/*",
+    "*://chat.z.ai/*",
+    "*://chat.z.ai/*"
+      ],
+      "js": ["content-generic.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    }
+  ]
+}

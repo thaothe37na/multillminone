@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        { "header": "X-Frame-Options", "operation": "remove" },
+        { "header": "Content-Security-Policy", "operation": "remove" },
+        { "header": "Frame-Options", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "chatgpt.com", "claude.ai", "gemini.google.com", "chat.deepseek.com",
+        "grok.com",
+        "chat.mistral.ai", "meta.ai", "www.meta.ai", "chat.qwen.ai",
+        "copilot.microsoft.com", "pi.ai", "huggingface.co", "you.com", "poe.com", "character.ai",
+        "kimi.moonshot.cn", "www.doubao.com", "chatglm.cn", "chat.01.ai", "groq.com",
+        "coral.cohere.com", "www.phind.com", "chat.deepinfra.com", "openrouter.ai",
+        "chat.minimax.io", "mimo.xiaomi.com", "mimo.mi.com", "chat.z.ai"
+      ],
+      "resourceTypes": ["sub_frame"]
+    }
+  }
+]

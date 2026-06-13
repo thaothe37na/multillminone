@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+_metadata/
+prism-extension.zip
