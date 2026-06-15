@@ -231,10 +231,6 @@ function createFrame(key) {
     </button>
     <span class="indicator" id="indicator-${key}"></span>
     ${config.name}
-    <span class="login-note">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span class="login-note-text">Cần ĐN?</span>
-    </span>
     <button class="frame-btn move-right" title="Sang phải">
       <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
     </button>
@@ -365,8 +361,6 @@ function newConversation() {
       frame.querySelector('iframe').src = config.url
     }
   })
-  attachedFiles = []
-  updateFilePreview()
   setStatus('Đã tạo conversation mới')
 }
 
