@@ -55,26 +55,6 @@
     }
   })
 
-  function reportLoginStatus() {
-    const url = location.href
-    const isLoginUrl = /\/login|\/signin/i.test(url)
-    const isLoginTitle = /log\s*in|sign\s*in/i.test(document.title)
-    const hasLoginBtn = Array.from(document.querySelectorAll('button, a, [role="button"], [role="link"], span, div'))
-      .some(el => {
-        if (el.offsetParent === null) return false
-        return /(log\s*in|sign\s*in|sign\s*up|đăng\s*nhập|đăng\s*k[íý])/i.test(el.textContent.trim().toLowerCase())
-      })
-    const needsLogin = isLoginUrl || isLoginTitle || hasLoginBtn
-    parent.postMessage({ action: 'FRAME_STATUS', status: needsLogin ? 'login_required' : 'ready', url: location.href }, '*')
-  }
-  setTimeout(reportLoginStatus, 3000)
-  window.addEventListener('popstate', reportLoginStatus)
-
-  let lastUrl = location.href
-  new MutationObserver(() => {
-    if (location.href !== lastUrl) {
-      lastUrl = location.href
-      setTimeout(reportLoginStatus, 1500)
-    }
-  }).observe(document, { subtree: true, childList: true })
+  parent.postMessage({ action: 'FRAME_STATUS', url: location.href }, '*')
 })()
+

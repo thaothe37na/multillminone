@@ -212,8 +212,6 @@ function refreshFrame(frame) {
   const config = LLM_CONFIG[key]
   if (iframe && config) {
     iframe.src = config.url
-    frame.dataset.loginRequired = ''
-    frame.querySelector('.login-overlay')?.classList.remove('visible')
   }
 }
 
@@ -233,6 +231,10 @@ function createFrame(key) {
     </button>
     <span class="indicator" id="indicator-${key}"></span>
     ${config.name}
+    <span class="login-note">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="login-note-text">Cần ĐN?</span>
+    </span>
     <button class="frame-btn move-right" title="Sang phải">
       <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
     </button>
@@ -279,31 +281,6 @@ function createFrame(key) {
     if (indicator) indicator.className = 'indicator loaded'
   })
   frame.appendChild(iframe)
-
-  const overlay = document.createElement('div')
-  overlay.className = 'login-overlay'
-  overlay.innerHTML = `
-    <div class="login-card">
-      <button class="login-close" title="Đóng">✕</button>
-      <svg class="login-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/><path d="M12 16v-2"/></svg>
-      <p class="login-title">Chưa đăng nhập</p>
-      <p class="login-desc">Vui lòng đăng nhập ${config.name} để sử dụng</p>
-      <button class="login-btn">Mở tab đăng nhập</button>
-      <button class="refresh-btn">Đã đăng nhập → Refresh</button>
-    </div>
-  `
-  overlay.querySelector('.login-btn').addEventListener('click', () => {
-    openLoginTab(config.url)
-  })
-  overlay.querySelector('.refresh-btn').addEventListener('click', () => {
-    iframe.src = config.url
-    overlay.classList.remove('visible')
-  })
-  overlay.querySelector('.login-close').addEventListener('click', () => {
-    overlay.classList.remove('visible')
-    frame.dataset.loginRequired = ''
-  })
-  frame.appendChild(overlay)
 
   return frame
 }
@@ -357,8 +334,6 @@ function sendPrompt() {
   sendBtn.disabled = true
 
   frames.forEach(frame => {
-    if (frame.dataset.loginRequired) return
-
     const key = frame.dataset.llm
     const indicator = document.getElementById(`indicator-${key}`)
     if (indicator) indicator.className = 'indicator sending'
@@ -388,14 +363,14 @@ function newConversation() {
     const config = LLM_CONFIG[key]
     if (config) {
       frame.querySelector('iframe').src = config.url
-      frame.dataset.loginRequired = ''
-      frame.querySelector('.login-overlay')?.classList.remove('visible')
     }
   })
+  attachedFiles = []
+  updateFilePreview()
   setStatus('Đã tạo conversation mới')
 }
 
-// Listen for FRAME_STATUS from iframe content scripts
+// Track iframe URL for open-tab button
 window.addEventListener('message', (event) => {
   if (event.data?.action === 'FRAME_STATUS') {
     const iframe = Array.from(grid.querySelectorAll('iframe'))
@@ -407,17 +382,6 @@ window.addEventListener('message', (event) => {
 
     if (event.data.url) {
       frame.dataset.currentUrl = event.data.url
-    }
-
-    const overlay = frame.querySelector('.login-overlay')
-    if (!overlay) return
-
-    if (event.data.status === 'login_required') {
-      frame.dataset.loginRequired = 'true'
-      overlay.classList.add('visible')
-    } else {
-      frame.dataset.loginRequired = ''
-      overlay.classList.remove('visible')
     }
   }
 })
